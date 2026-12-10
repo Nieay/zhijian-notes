@@ -4,8 +4,11 @@
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue)
+[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Nieay/zhijian-notes/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-Nieay%2Fzhijian--notes-181717?logo=github)](https://github.com/Nieay/zhijian-notes)
 
+> 项目地址：<https://github.com/Nieay/zhijian-notes>
+>
 > 后端只用 Python 标准库（无 Flask / Django / 任何 pip 包），前端只用原生 HTML/CSS/JS，克隆下来就能跑。
 
 ---
@@ -77,7 +80,7 @@ python3 --version    # macOS / Linux
 1. 安装 Python：到 <https://www.python.org/downloads/> 下载安装包，安装时**务必勾选 `Add Python to PATH`**。
 2. 获取项目（任选其一）：
    - 下载本仓库 ZIP 并解压；
-   - 或执行 `git clone https://github.com/<你的用户名>/zhijian-notes.git`。
+   - 或执行 `git clone https://github.com/Nieay/zhijian-notes.git`（项目地址：<https://github.com/Nieay/zhijian-notes>）。
 3. 进入项目目录，**双击 `start.bat`**。
 4. 浏览器会自动打开 <http://127.0.0.1:8765>；若没有自动打开，手动在地址栏输入该地址。
 5. 关闭黑色命令行窗口（或按 `Ctrl+C`）即停止服务。
@@ -341,8 +344,11 @@ zhijian-notes/
 
 ## 上传到 GitHub
 
+> 本项目已发布在 **<https://github.com/Nieay/zhijian-notes>**，直接用 `git clone` 即可。
+> 下面这节是给**想把它放自己账号下**（备份 / 二次开发 / 提 PR）的人看的，只是本地使用的话可以跳过。
+
 `.gitignore` 已经排除了 `data/`、`__pycache__/` 等，**你的笔记不会被上传**。
-本项目目录已经执行过 `git init -b main` 和 `git add`，代码已暂存，你只需配置身份、提交、推送。
+仓库已经 `git init -b main` 并完成首次提交（远端指向 `https://github.com/Nieay/zhijian-notes.git`），你只需配置身份、提交、推送自己的改动。
 
 ### 1. 配置 Git 身份并提交
 
@@ -392,11 +398,13 @@ git commit -m "chore: 移除本地数据目录"
 ### 4. 关联远程仓库并推送
 
 ```bash
-git remote add origin https://github.com/<你的用户名>/zhijian-notes.git
+# 本项目的官方仓库是 https://github.com/Nieay/zhijian-notes
+# 若要上传到自己的账号，把下面 URL 里的 Nieay 换成你的 GitHub 用户名
+git remote add origin https://github.com/Nieay/zhijian-notes.git
 git push -u origin main
 ```
 
-> 推荐用 SSH：`git remote add origin git@github.com:<你的用户名>/zhijian-notes.git`
+> 推荐用 SSH：`git remote add origin git@github.com:Nieay/zhijian-notes.git`（同样把 `Nieay` 换成你的用户名）
 > 首次推送需要配置 GitHub 账号的 Personal Access Token 或 SSH Key。
 
 ### 5. 完善仓库信息（建议）
@@ -481,4 +489,6 @@ git push origin v1.0.0
 
 [MIT](LICENSE) © 2026 Zhijian Notes contributors
 
-欢迎提 Issue 和 PR。
+欢迎提 Issue 和 PR：<https://github.com/Nieay/zhijian-notes/issues>
+
+仓库地址：<https://github.com/Nieay/zhijian-notes>
