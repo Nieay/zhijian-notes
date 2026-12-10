@@ -482,3 +482,5 @@ git push origin v1.0.0
 [MIT](LICENSE) © 2026 Zhijian Notes contributors
 
 欢迎提 Issue 和 PR。
+#   z h i j i a n - n o t e s  
+ 
