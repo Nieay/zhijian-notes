@@ -1,0 +1,7 @@
+# 知简笔记只使用 Python 标准库，无需安装任何第三方依赖。
+# 运行要求：Python 3.8 及以上
+#
+# 启动方式：
+#   Windows       双击 start.bat
+#   macOS/Linux   ./start.sh
+#   命令行        python server.py --open

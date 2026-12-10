@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知简笔记 · 本地知识库</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="256x256" href="/icon-256.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <meta name="theme-color" content="#4338CA">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><img class="brand-logo" src="/icon.svg" alt=""><b>知简笔记</b><span>LOCAL KB</span><button class="pane-mini" id="btnCollapseNav" title="收起左侧栏">«</button></div>
+    <button class="side-btn" id="btnNew">+ 新建笔记</button>
+    <button class="side-btn ghost" id="btnNewFolder">+ 新建项目文件夹</button>
+    <div class="search-wrap"><input id="search" placeholder="搜索标题或正文…" autocomplete="off"></div>
+    <nav class="nav">
+      <div id="sourceNav"></div>
+      <div class="nav-title nav-title-row">项目文件夹 <button id="foldersToggleAll" title="展开或收起所有文件夹">全部收起</button></div>
+      <div id="folders"></div>
+      <div class="nav-title">标签</div>
+      <div id="tags"></div>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="btnImport">导入笔记</button>
+      <button id="btnHelp">使用帮助</button>
+      <button id="btnLang" title="切换界面语言（中文 / English）">🌐 EN</button>
+    </div>
+  </aside>
+
+  <section class="list-pane">
+    <div class="list-head">
+      <button class="pane-mini" id="btnCollapseList" title="收起笔记列表">«</button>
+      <h2 id="listTitle">全部笔记</h2>
+      <p id="listSub">共 0 篇</p>
+    </div>
+    <div class="note-list" id="noteList"><div class="empty">加载中…</div></div>
+  </section>
+
+  <main class="editor-pane">
+    <div class="editor-top">
+      <button class="pane-toggle" id="btnToggleNav" title="收起 / 展开左侧栏（Alt+1）">☰ 侧栏</button>
+      <button class="pane-toggle" id="btnToggleList" title="收起 / 展开笔记列表（Alt+2）">☰ 列表</button>
+      <button class="tool-btn" id="btnNoteIcon" title="设置笔记图标">🔖 图标</button>
+      <div class="spacer"></div>
+      <div class="segment">
+        <button data-mode="edit">编辑</button>
+        <button data-mode="split" class="active">分屏</button>
+        <button data-mode="preview">预览</button>
+        <button data-mode="mindmap">脑图</button>
+      </div>
+      <button class="tool-btn" id="btnVersions" title="查看并恢复历史版本">🕗 历史版本</button>
+      <button class="tool-btn primary" id="btnExport" title="导出当前笔记">导出</button>
+      <button class="tool-btn" id="btnDelete" title="删除当前笔记">删除</button>
+    </div>
+    <div class="style-bar">
+      <button class="tool-btn" id="btnBold" title="加粗选中文字 Ctrl+B"><b>B</b></button>
+      <button class="tool-btn" id="btnItalic" title="斜体选中文字 Ctrl+I"><i>I</i></button>
+      <button class="tool-btn" id="btnUnderline" title="下划线选中文字"><u>U</u></button>
+      <select class="fmt-select" id="fontFamily" title="字体（先选中文字）">
+        <option value="">字体</option>
+        <option value="Microsoft YaHei">微软雅黑</option>
+        <option value="SimSun">宋体</option>
+        <option value="SimHei">黑体</option>
+        <option value="KaiTi">楷体</option>
+        <option value="Consolas">Consolas</option>
+      </select>
+      <select class="fmt-select" id="fontSize" title="字号（先选中文字）">
+        <option value="">字号</option>
+        <option value="12">12</option><option value="14">14</option>
+        <option value="16">16</option><option value="18">18</option>
+        <option value="20">20</option><option value="24">24</option>
+        <option value="28">28</option><option value="32">32</option>
+      </select>
+      <span class="style-label">颜色</span>
+      <span class="color-swatches" id="colorSwatches"></span>
+      <label class="fmt-color" title="更多颜色（先选中文字）"><input type="color" id="fontColor" value="#d94040">更多</label>
+      <div class="spacer"></div>
+      <select class="fmt-select" id="headingLevel" title="插入标题">
+        <option value="">标题</option>
+        <option value="1">H1 一级</option>
+        <option value="2">H2 二级</option>
+        <option value="3">H3 三级</option>
+        <option value="4">H4 四级</option>
+        <option value="5">H5 五级</option>
+        <option value="6">H6 六级</option>
+      </select>
+      <select class="fmt-select" id="listType" title="插入列表">
+        <option value="">列表</option>
+        <option value="ul">• 无序</option>
+        <option value="ol">1. 有序</option>
+        <option value="task">☑ 任务</option>
+        <option value="taskdone">☑ 已完成</option>
+        <option value="quote">❝ 引用</option>
+      </select>
+      <button class="tool-btn" id="btnCode" title="代码块">代码</button>
+      <button class="tool-btn" id="btnLink" title="链接">链接</button>
+      <button class="tool-btn" id="btnTable" title="插入表格">表格</button>
+      <button class="tool-btn" id="btnFind" title="查找替换 Ctrl+F">查找替换</button>
+      <button class="tool-btn" id="btnClearStyle" title="清除选中文字的样式">清除样式</button>
+    </div>
+    <input class="title-input" id="titleInput" placeholder="无标题笔记">
+    <div class="meta-line">
+      <span id="metaSource">来源：—</span><span id="metaFolder"></span><span id="metaTime"></span>
+    </div>
+    <div class="editor-body mode-split" id="editorBody">
+      <textarea id="editor" spellcheck="false" placeholder="在这里写笔记，支持 Markdown…"></textarea>
+      <div id="preview"></div>
+      <div id="mindmapEditor"></div>
+    </div>
+    <div class="editor-foot">
+      <span>标签</span>
+      <input type="text" id="tagInput" placeholder="用逗号分隔，例如：网络, 安全">
+      <span class="save-status" id="saveStatus">未保存</span>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="importOverlay">
+  <div class="modal">
+    <h3>导入已有笔记</h3>
+    <p class="desc">支持思源工作库、XMind 脑图，以及 Markdown / TXT / HTML / DOCX / CSV 等常见笔记文件，可自动识别类型。导入只读取源文件，不会修改原文件；重复导入会更新同一篇笔记，不会产生副本。</p>
+    <label for="importPaths">文件或目录路径（每行一个）</label>
+    <textarea id="importPaths" rows="5" placeholder="C://Users//me//SiYuan//data&#10;D://mindmaps&#10;D://notes//reading.md"></textarea>
+    <label for="importKind">导入类型</label>
+    <select class="fmt-select" id="importKind" style="width:100%">
+      <option value="auto">自动识别（推荐）</option>
+      <option value="siyuan">思源笔记工作库</option>
+      <option value="xmind">XMind 脑图</option>
+      <option value="other">其他文档（md / txt / html / docx / csv）</option>
+    </select>
+    <label class="row"><input type="checkbox" id="incSyHistory"> 同时导入思源历史版本（单独放在「思源历史版本」笔记本）</label>
+    <label class="row"><input type="checkbox" id="impWebImg"> 同时下载笔记里的网络图片（默认关闭：不联网更快，外链图片保留原地址）</label>
+    <div class="hint" id="importProgress" hidden></div>
+    <div class="hint" style="margin-top:10px">导入后的笔记全部可编辑：打开笔记直接改标题、正文和标签，修改会自动保存到本地数据库。原文件不会被改动。</div>
+    <div class="modal-actions">
+      <button id="btnImportCancel">取消</button>
+      <button class="primary" id="btnImportRun">开始导入</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="exportOverlay">
+  <div class="modal">
+    <h3>导出当前笔记</h3>
+    <p class="desc">按需要选择笔记格式或思维导图格式，全部在本地生成。</p>
+    <label class="export-option"><input type="radio" name="exportFormat" value="md" checked> 笔记 · Markdown（.md，可保留文字样式）</label>
+    <label class="export-option"><input type="radio" name="exportFormat" value="txt"> 笔记 · 纯文本（.txt）</label>
+    <label class="export-option"><input type="radio" name="exportFormat" value="json"> 思维导图 · 数据（.json）</label>
+    <label class="export-option"><input type="radio" name="exportFormat" value="svg"> 思维导图 · 图片（.svg）</label>
+    <label class="export-option"><input type="radio" name="exportFormat" value="xmind"> 思维导图 · XMind（.xmind）</label>
+    <div class="modal-actions">
+      <button id="btnExportCancel">取消</button>
+      <button class="primary" id="btnExportRun">下载</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="iconOverlay">
+  <div class="modal small">
+    <h3>选择图标</h3>
+    <p class="desc" id="iconDesc">选择一个图标用于区分项目或笔记。</p>
+    <div class="icon-grid" id="iconGrid"></div>
+    <div class="modal-actions"><button id="btnIconCancel">取消</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="findOverlay">
+  <div class="modal small">
+    <h3>查找替换</h3>
+    <p class="desc">在当前笔记正文中查找；可逐个替换或一键全部替换。</p>
+    <label for="findText">查找</label>
+    <input type="text" id="findText" placeholder="输入要查找的文字">
+    <label for="replaceText">替换为</label>
+    <input type="text" id="replaceText" placeholder="留空表示删除查找到的文字">
+    <label class="row"><input type="checkbox" id="findCase"> 区分大小写</label>
+    <div class="hint" id="findCount" style="margin-top:12px">输入查找内容后显示匹配数</div>
+    <div class="modal-actions">
+      <button id="btnFindPrev">上一个</button>
+      <button id="btnFindNext">下一个</button>
+      <button id="btnReplaceOne">替换</button>
+      <button id="btnReplaceAll" class="primary">全部替换</button>
+    </div>
+    <div class="modal-actions"><button id="btnFindClose">关闭</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="tableOverlay">
+  <div class="modal small">
+    <h3>插入表格</h3>
+    <p class="desc">选择行数和列数，在光标处插入 Markdown 表格。</p>
+    <label class="row">列数
+      <select class="fmt-select" id="tableCols">
+        <option value="2">2</option><option value="3" selected>3</option>
+        <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+      </select>
+      行数
+      <select class="fmt-select" id="tableRows">
+        <option value="2">2</option><option value="3" selected>3</option>
+        <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+      </select>
+    </label>
+    <div class="modal-actions"><button id="btnTableCancel">取消</button><button id="btnTableInsert" class="primary">插入</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="moveOverlay">
+  <div class="modal small">
+    <h3>移动到文件夹</h3>
+    <p class="desc" id="moveDesc">选择目标文件夹，也可直接拖拽笔记或文件夹到左侧目录树上。</p>
+    <div class="move-tree" id="moveTree"></div>
+    <div class="modal-actions">
+      <button id="btnMoveCancel">取消</button>
+      <button id="btnMoveConfirm" class="primary" disabled>移动到这里</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="versionOverlay">
+  <div class="modal wide">
+    <h3>历史版本</h3>
+    <p class="desc" id="versionDesc">每次修改、重新导入或删除前，都会自动保存一份当时的内容。选中任意版本即可恢复。</p>
+    <div class="version-toolbar">
+      <span id="versionStats">版本统计加载中…</span>
+      <div class="spacer"></div>
+      <button id="btnBackupCreate" title="立即完整备份数据库">立即备份数据库</button>
+    </div>
+    <div class="version-list" id="versionList"><div class="empty">加载中…</div></div>
+    <div class="version-preview" id="versionPreview"><div class="empty">点击左侧版本查看当时内容</div></div>
+    <div class="modal-actions">
+      <button id="btnVersionClose">关闭</button>
+      <button id="btnVersionRestore" class="primary" disabled>恢复到选中版本</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="helpOverlay">
+  <div class="modal">
+    <h3>使用帮助</h3>
+    <p class="desc">知简笔记是一款完全运行在本地的轻量知识库，数据只保存在这台电脑上。</p>
+    <div class="hint" id="helpZh">
+      <b>启动：</b>Windows 双击 <code>start.bat</code>，macOS / Linux 运行 <code>./start.sh</code>，或在命令行执行 <code>python server.py --open</code>，浏览器会自动打开。<br>
+      <b>数据：</b>所有笔记在 <code>data/notes.db</code>，附件在 <code>data/assets/</code>，请备份整个 <code>data</code> 目录。<br>
+      <b>导入：</b>点击左下角「导入笔记」，把文件或目录路径填进去（每行一个）即可，支持思源工作库、XMind 脑图，以及 .md/.txt/.html/.docx/.csv 等常见笔记文件，默认自动识别类型，也可手动指定；思源历史版本按需勾选。导入时按钮上会显示实时进度（如「已处理 281/311」）。为不被网络拖慢，**默认不联网**抓笔记里的外链图片（保留原地址，正文照常导入），需要本地化时勾选「同时下载笔记里的网络图片」；单次最多 5000 篇，超大目录请按子文件夹分批导入。<br>
+      <b>目录与笔记：</b>左侧目录树显示所有项目文件夹及其中的笔记（按层级缩进），每个目录（含子目录）前的 ▾/▸ 都可连同里面的笔记一起展开或收起；点任意笔记即在右侧打开编辑。顶部来源分类（全部笔记、我的笔记、思源导入、XMind 导入、其他导入…）只会显示确实有笔记的那些，点击后在中间列平铺显示筛选结果，和左侧目录树互不联动——左侧树始终显示全部文件夹和笔记。<br>
+      <b>分栏收起：</b>编辑区左上角「☰ 侧栏」「☰ 列表」可分别收起左侧栏和笔记列表（快捷键 <kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>Alt</kbd>+<kbd>2</kbd>），让编辑区变宽；收起后按钮变灰，再点一次展开。侧栏标题右侧的 «、列表右上角的 « 也能一步收起，状态会自动记住。<br>
+      <b>文件夹：</b>左侧「新建项目文件夹」创建顶层项目；目录按层级逐级缩进显示。鼠标移到任意目录（含子目录）上，行尾出现「⋯」，点开可新建子文件夹、新建笔记、重命名、设置图标、移动、删除。也可以直接双击目录名改名（文件夹和子文件夹都支持，同级重名会被拦下）。新建笔记默认放在顶层（不再自动创建「未分类」目录）。<br>
+      <b>笔记操作：</b>左侧目录树和中间列表里，每条笔记行尾都有「⋯」，点开可重命名、设置图标、移动到文件夹、删除笔记——与目录的「⋯」菜单用法一致，删除前会弹确认；右上角「删除」按钮同样可用。<br>
+      <b>图标：</b>项目文件夹和笔记都可选图标（📁📄🧠🔖…），在侧栏目录树里区分显示；笔记图标在编辑区左上「🔖 图标」处修改。<br>
+      <b>编辑：</b>所有笔记都可以直接改标题、正文、标签，右上切换编辑 / 分屏 / 预览 / 脑图，修改后自动保存，不会写回原文件。工具栏「标题」可选 H1–H6，「列表」可选无序、有序、任务、已完成、引用。<br>
+      <b>文字样式：</b>在编辑区选中文字，工具栏第二行可选字体、字号、颜色色块（或「更多」自定义），B/I/U 为加粗/斜体/下划线；「清除样式」可还原。<br>
+      <b>表格 / 查找替换：</b>「表格」按行列数插入 Markdown 表格；「查找替换」（<kbd>Ctrl</kbd>+<kbd>F</kbd>）在当前笔记里查找、定位、逐个或全部替换，可区分大小写。<br>
+      <b>思维导图：</b>切到「脑图」后可直接改节点：＋加子节点、✎改名、🔗关联笔记、×删除；与 Markdown 大纲双向联动，预览中可点击带链接的节点跳到对应笔记。分屏模式下不显示脑图，切到「预览」或「脑图」模式查看。<br>
+      <b>移动：</b>鼠标移到目录树里的笔记行，点行尾「移」选目标文件夹；文件夹行尾「⋯」菜单里的「移动文件夹」可移动文件夹（连同子文件夹和笔记）。也可直接把笔记或文件夹拖到目录树的任意文件夹上。不能把文件夹移到自己的子文件夹里。<br>
+      <b>历史版本（防丢失）：</b>每次修改、重新导入、删除前，都会自动把修改前的完整内容存成历史版本。点右上「🕗 历史版本」查看任意时刻的内容，选中后一键恢复；恢复前也会自动备份当前内容。新笔记会自动建立初始基线，误删误改都能找回。<br>
+      <b>自动备份：</b>每次启动会自动备份数据库，可在「历史版本」弹窗里点「立即备份数据库」手动备份。备份文件在 <code>data/backups/</code>。<br>
+      <b>语言与图标：</b>左下角「🌐 EN / 🌐 中」一键切换中文与 English，界面、菜单、提示和本帮助都会跟着变，选择会记住（笔记内容不翻译）；应用图标已设为浏览器标签页图标，<code>web/icon.ico</code> 可用作桌面快捷方式图标。<br>
+      <b>快捷键：</b><kbd>Ctrl</kbd>+<kbd>S</kbd> 保存，<kbd>Ctrl</kbd>+<kbd>N</kbd> 新建笔记，<kbd>Ctrl</kbd>+<kbd>B</kbd> 加粗，<kbd>Ctrl</kbd>+<kbd>F</kbd> 查找替换。<br>
+      <b>导出：</b>「导出」可选笔记 Markdown/TXT，或思维导图 JSON/SVG/XMind；批量导出仍可调用 <code>/api/export/all</code>。
+    </div>
+    <div class="hint" id="helpEn" hidden>
+      <b>Start:</b> on Windows double-click <code>start.bat</code>, on macOS / Linux run <code>./start.sh</code>, or run <code>python server.py --open</code>. The browser opens automatically.<br>
+      <b>Data:</b> all notes live in <code>data/notes.db</code> and attachments in <code>data/assets/</code> — back up the whole <code>data</code> folder.<br>
+      <b>Import:</b> click "Import" at the bottom left and paste file or folder paths (one per line). SiYuan workspaces, XMind maps and .md/.txt/.html/.docx/.csv files are supported; the type is auto-detected, and SiYuan history can be included. The button shows live progress (e.g. "281/311 processed"). External images are <b>not downloaded by default</b> (links are kept, text imports normally); tick "Also download external images" to localise them. A single import is capped at 5000 notes — import large trees folder by folder.<br>
+      <b>Tree &amp; notes:</b> the left tree shows every folder with its notes, indented by level. Every folder (subfolders included) has ▾/▸ to expand or collapse. Source categories at the top of the tree appear only when notes of that source exist, and they filter the middle list without hiding anything from the tree.<br>
+      <b>Panes:</b> the "☰ Panes" and "☰ List" buttons at the top-left of the editor collapse the sidebar and the note list (<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>Alt</kbd>+<kbd>2</kbd>). The « buttons inside each pane do the same, and the layout is remembered.<br>
+      <b>Folders:</b> "New folder" creates a top-level project. Hover a folder and use the "⋯" menu to create a subfolder, create a note, rename, set an icon, move or delete. Double-click a folder name to rename it (duplicate names on the same level are rejected). New notes go to the top level by default.<br>
+      <b>Note actions:</b> every note row in the tree and in the middle list ends with "⋯" — rename, set icon, move to folder or delete from there, exactly like the folder menu (deleting asks for confirmation). The "Delete" button at the top right does the same.<br>
+      <b>Icons:</b> folders and notes can have an emoji icon; change a note icon with the "🔖 Icon" button at the top-left of the editor.<br>
+      <b>Editing:</b> change title, content and tags directly — changes are saved automatically and never written back to source files. Switch between Edit / Split / Preview / Mind map at the top right; the toolbar offers headings H1–H6 and lists (bullet, ordered, task, done, quote).<br>
+      <b>Text styles:</b> select text, then pick font, size and colour (or "Custom"); B/I/U add bold, italic and underline, and "Clear style" removes them.<br>
+      <b>Table / Find:</b> "Table" inserts a Markdown table with the chosen rows and columns; "Find &amp; replace" (<kbd>Ctrl</kbd>+<kbd>F</kbd>) searches the current note and replaces one or all matches, optionally case-sensitive.<br>
+      <b>Mind map:</b> in "Mind map" mode edit nodes directly (＋ child, ✎ rename, 🔗 link note, × delete). It stays in sync with the Markdown outline, and linked nodes in Preview jump to their notes. Split mode hides the mind map.<br>
+      <b>Move:</b> hover a note row and click "Move" to pick a target folder; folders can be moved from their "⋯" menu (with all subfolders and notes). Drag and drop works too. A folder cannot be moved into its own subfolder.<br>
+      <b>Version history:</b> before every edit, re-import or delete the previous content is snapshotted. Open "🕗 Versions" to inspect and restore any version — the current content is backed up first.<br>
+      <b>Backup:</b> the database is backed up on every start; use "Back up database now" in the versions dialog for a manual copy. Backups live in <code>data/backups/</code>.<br>
+      <b>Shortcuts:</b> <kbd>Ctrl</kbd>+<kbd>S</kbd> save, <kbd>Ctrl</kbd>+<kbd>N</kbd> new note, <kbd>Ctrl</kbd>+<kbd>B</kbd> bold, <kbd>Ctrl</kbd>+<kbd>F</kbd> find &amp; replace.<br>
+      <b>Export:</b> "Export" saves a note as Markdown/TXT or a mind map as JSON/SVG/XMind; batch export is available at <code>/api/export/all</code>.<br>
+      <b>Language:</b> the 🌐 button at the bottom left switches the interface between 中文 and English; the choice is remembered.
+    </div>
+    <div class="modal-actions"><button id="btnHelpClose" class="primary">知道了</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
