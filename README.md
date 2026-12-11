@@ -11,10 +11,38 @@
 >
 > 后端只用 Python 标准库（无 Flask / Django / 任何 pip 包），前端只用原生 HTML/CSS/JS，克隆下来就能跑。
 
+## 界面预览
+
+下面这些截图全部来自项目自带的**示例笔记**（[`templates/`](templates) 目录，导入后即可得到同样的库，见下方说明）。
+
+![三栏布局：左侧目录树 / 中间笔记列表 / 右侧编辑器](docs/screenshots/main.jpg)
+
+| 分屏编辑：Markdown 源码 + 实时预览 | 思维导图：与 Markdown 大纲双向联动 |
+| --- | --- |
+| ![分屏编辑](docs/screenshots/split.jpg) | ![思维导图](docs/screenshots/mindmap.jpg) |
+
+| 历史版本：改前自动存档，可预览、一键恢复 | 中英双语：左下角 🌐 一键切换，界面全部跟随 |
+| --- | --- |
+| ![历史版本](docs/screenshots/versions.jpg) | ![英文界面](docs/screenshots/english.jpg) |
+
+### 示例笔记（模板）
+
+截图里的 4 篇笔记就是示例模板，放在 [`templates/`](templates) 目录，纯 Markdown，可直接编辑：
+
+| 文件 | 演示的功能 |
+| --- | --- |
+| [`本地知识库的搭建思路.md`](templates/本地知识库的搭建思路.md) | 标题、表格、引用、代码块的 Markdown 渲染 |
+| [`每周工作复盘模板.md`](templates/每周工作复盘模板.md) | 任务清单，可直接当周报模板使用 |
+| [`读书笔记：深度工作.md`](templates/读书笔记：深度工作.md) | 读书笔记结构 + 内嵌脑图 |
+| [`知识库改造计划（脑图）.md`](templates/知识库改造计划（脑图）.md) | 纯脑图文件，演示「脑图」模式 |
+
+**导入方法**：启动后点左下角 **「导入笔记」** → 路径填 `templates` 目录的完整路径（也可只填其中某个 `.md` 文件）→ 类型保持「自动识别」→ 「开始导入」。导入后是 4 篇普通笔记，可以拖进任意文件夹，也可以直接改写。
+
 ---
 
 ## 目录
 
+- [界面预览](#界面预览)
 - [功能特性](#功能特性)
 - [运行环境](#运行环境)
 - [快速开始](#快速开始)
@@ -331,6 +359,8 @@ zhijian-notes/
 ├── start.bat          # Windows 一键启动
 ├── start.sh           # macOS / Linux 一键启动
 ├── requirements.txt   # 说明：无第三方依赖
+├── templates/         # 示例笔记（README 截图用的 4 篇，可导入）
+├── docs/screenshots/  # README 配图
 ├── README.md
 ├── LICENSE
 ├── .gitignore         # 已排除 data/ 等本地数据
